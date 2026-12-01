@@ -1,4 +1,4 @@
-import styles from "../SubscriptionSummary.module.css";
+import styles from "../subscriptions.module.css";
 
 export default function SubscriptionSummaryFallback() {
   return (
@@ -7,13 +7,13 @@ export default function SubscriptionSummaryFallback() {
       aria-label="Loading subscription summary"
       aria-busy="true"
     >
-      <article className={styles.card}>
-        <p className={styles.label}>Total subscriptions</p>
+      <article className={styles.summaryCard}>
+        <p className={styles.summaryLabel}>Total subscriptions</p>
         <p className={styles.value}>—</p>
       </article>
 
-      <article className={styles.card}>
-        <p className={styles.label}>Estimated monthly cost</p>
+      <article className={styles.summaryCard}>
+        <p className={styles.summaryLabel}>Estimated monthly cost</p>
         <p className={styles.value}>—</p>
       </article>
     </section>

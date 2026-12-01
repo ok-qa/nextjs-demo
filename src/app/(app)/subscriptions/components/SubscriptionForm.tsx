@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 
 import { createSubscription } from "../actions";
 import styles from "../subscriptions.module.css";
@@ -10,25 +10,45 @@ const initialState = {
   success: false,
 };
 
-export function SubscriptionForm() {
+type SubscriptionFormProps = {
+  onSuccess: () => void;
+};
+
+export function SubscriptionForm({ onSuccess }: SubscriptionFormProps) {
   const [state, formAction, isPending] = useActionState(
     createSubscription,
     initialState,
   );
 
+  useEffect(() => {
+    if (state.success) {
+      onSuccess();
+    }
+  }, [state.success, onSuccess]);
+
   return (
     <form className={styles.form} action={formAction}>
-      <div>
-        <h2 className={styles.formTitle}>Add subscription</h2>
-        <label htmlFor="name">Name</label>
-
-        <input id="name" name="name" type="text" required />
-      </div>
-
-      <div>
-        <label htmlFor="price">Price</label>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="name">
+          Name
+        </label>
 
         <input
+          className={styles.input}
+          id="name"
+          name="name"
+          type="text"
+          required
+        />
+      </div>
+
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="price">
+          Price
+        </label>
+
+        <input
+          className={styles.input}
           id="price"
           name="price"
           type="number"
@@ -38,20 +58,30 @@ export function SubscriptionForm() {
         />
       </div>
 
-      <div>
-        <label htmlFor="billingCycle">Billing cycle</label>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="billingCycle">
+          Billing cycle
+        </label>
 
-        <select id="billingCycle" name="billingCycle" defaultValue="monthly">
+        <select
+          className={styles.select}
+          id="billingCycle"
+          name="billingCycle"
+          defaultValue="monthly"
+        >
           <option value="monthly">Monthly</option>
           <option value="yearly">Yearly</option>
           <option value="trial">Trial</option>
         </select>
       </div>
 
-      <div>
-        <label htmlFor="nextBillingDate">Next billing date</label>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="nextBillingDate">
+          Next billing date
+        </label>
 
         <input
+          className={styles.input}
           id="nextBillingDate"
           name="nextBillingDate"
           type="date"

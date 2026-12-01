@@ -1,6 +1,7 @@
-import Link from "next/link";
+import { Suspense } from "react";
 
 import styles from "./layout.module.css";
+import SubscriptionFilterNav from "./SubscriptionFilterNav";
 
 export default function SubscriptionsLayout({
   children,
@@ -10,23 +11,9 @@ export default function SubscriptionsLayout({
   return (
     <section>
       <div className={styles.wrapper}>
-        <nav className={styles.nav}>
-          <Link className={styles.link} href="/subscriptions">
-            All
-          </Link>
-
-          {" | "}
-
-          <Link className={styles.link} href="/subscriptions?status=active">
-            Active
-          </Link>
-
-          {" | "}
-
-          <Link className={styles.link} href="/subscriptions?status=expiring">
-            Expiring Soon
-          </Link>
-        </nav>
+        <Suspense fallback={<div className={styles.navFallback} />}>
+          <SubscriptionFilterNav />
+        </Suspense>
       </div>
 
       {children}

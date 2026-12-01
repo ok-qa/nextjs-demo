@@ -7,10 +7,10 @@ async function AuthenticatedApp({ children }: { children: React.ReactNode }) {
   await requireUser();
 
   return (
-    <>
+    <div className="app">
       <Header />
       {children}
-    </>
+    </div>
   );
 }
 

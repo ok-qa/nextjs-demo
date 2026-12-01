@@ -1,7 +1,7 @@
 import { requireUser } from "@/lib/auth-session";
 import { getSubscriptionSummary } from "@/lib/subscriptions";
 
-import styles from "../SubscriptionSummary.module.css";
+import styles from "../subscriptions.module.css";
 
 export default async function SubscriptionSummary() {
   const user = await requireUser();
@@ -14,13 +14,13 @@ export default async function SubscriptionSummary() {
 
   return (
     <section className={styles.summary} aria-label="Subscription summary">
-      <article className={styles.card}>
-        <p className={styles.label}>Total subscriptions</p>
+      <article className={styles.summaryCard}>
+        <p className={styles.summaryLabel}>Total subscriptions</p>
         <p className={styles.value}>{summary.count}</p>
       </article>
 
-      <article className={styles.card}>
-        <p className={styles.label}>Estimated monthly cost</p>
+      <article className={styles.summaryCard}>
+        <p className={styles.summaryLabel}>Estimated monthly cost</p>
         <p className={styles.value}>{monthlyCost}</p>
       </article>
     </section>

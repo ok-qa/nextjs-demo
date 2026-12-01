@@ -4,6 +4,7 @@ import { getCurrentSession } from "@/lib/auth-session";
 
 import styles from "./Header.module.css";
 import HeaderAccountActions from "./HeaderAccountActions";
+import HeaderNavigation from "./HeaderNavigation";
 
 export default async function Header() {
   const session = await getCurrentSession();
@@ -11,18 +12,12 @@ export default async function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <h1 className={styles.logo}>SubTracker Demo</h1>
+        <Link className={styles.logo} href="/subscriptions">
+          SubTracker Demo
+        </Link>
 
-        <nav className={styles.nav}>
-          <div className={styles.navBlock}>
-            <Link className={styles.link} href="/">
-              Dashboard
-            </Link>
-
-            <Link className={styles.link} href="/subscriptions">
-              Subscriptions
-            </Link>
-          </div>
+        <nav className={styles.nav} aria-label="Main navigation">
+          <HeaderNavigation />
           {session && <HeaderAccountActions />}
         </nav>
       </div>
