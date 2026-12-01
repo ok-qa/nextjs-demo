@@ -1,71 +1,176 @@
+/* =========================================
+   Page layout
+========================================= */
+
 .page {
-  max-width: 1000px;
+  width: 100%;
+  max-width: 1100px;
+  box-sizing: border-box;
   margin: 0 auto;
-  padding: 32px 24px;
+  padding: 40px 24px 56px;
+  color: #26344b;
 }
 
 .title {
-  margin: 0 0 24px;
+  margin: 0 0 28px;
+  color: #26344b;
   font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
 }
+
+/* =========================================
+   Expandable Add Subscription card
+========================================= */
+
+.addSubscription {
+  margin-bottom: 28px;
+  padding: 22px 24px;
+  border: 1px solid #d8d0e2;
+  border-radius: 14px;
+  background: #ffffff;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.addSubscription:hover {
+  border-color: #b8abc9;
+}
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #26344b;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggleButton:hover {
+  color: #55466f;
+}
+
+.toggleButton:focus-visible {
+  outline: 2px solid #8c7ca8;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: #8c7ca8;
+  transition: transform 200ms ease;
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
+
+.formContent {
+  padding-top: 22px;
+  margin-top: 20px;
+  border-top: 1px solid #d8d0e2;
+}
+
+/* =========================================
+   Subscription form
+========================================= */
 
 .form {
   display: grid;
-  gap: 16px;
-  padding: 24px;
-  margin-bottom: 32px;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background: #ffffff;
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .formTitle {
   margin: 0 0 4px;
+  color: #26344b;
   font-size: 20px;
+  font-weight: 650;
 }
 
 .field {
   display: grid;
-  gap: 6px;
+  gap: 7px;
 }
 
 .label {
-  font-weight: 600;
+  color: #26344b;
   font-size: 14px;
+  font-weight: 600;
 }
 
 .input,
-.select {
+.select,
+.searchInput {
   width: 100%;
   box-sizing: border-box;
-  padding: 10px 12px;
-  border: 1px solid #cbd5e1;
+  padding: 11px 12px;
+  border: 1px solid #d8d0e2;
   border-radius: 8px;
-  font: inherit;
   background: #ffffff;
+  color: #26344b;
+  font: inherit;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.input::placeholder,
+.searchInput::placeholder {
+  color: #77718a;
+}
+
+.input:hover,
+.select:hover,
+.searchInput:hover {
+  border-color: #b8abc9;
 }
 
 .input:focus,
-.select:focus {
-  outline: 2px solid #4f46e5;
-  outline-offset: 1px;
-  border-color: #4f46e5;
+.select:focus,
+.searchInput:focus {
+  outline: none;
+  border-color: #8c7ca8;
+  box-shadow: 0 0 0 3px #e8e2ef;
 }
+
+/* =========================================
+   Buttons
+========================================= */
 
 .button {
   width: fit-content;
-  padding: 10px 18px;
-  border: 0;
+  padding: 11px 20px;
+  border: none;
   border-radius: 8px;
-  background: #4f46e5;
-  color: white;
+  background: #26344b;
+  color: #ffffff;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
-.button:hover {
-  background: #4338ca;
+.button:hover:not(:disabled) {
+  background: #55466f;
+}
+
+.button:focus-visible {
+  outline: 3px solid #8c7ca8;
+  outline-offset: 2px;
 }
 
 .button:disabled {
@@ -73,28 +178,41 @@
   cursor: not-allowed;
 }
 
+/* =========================================
+   Form feedback
+========================================= */
+
 .error {
   margin: 0;
-  color: #b91c1c;
+  padding: 10px 12px;
+  border: 1px solid #f1c4c0;
+  border-radius: 8px;
+  background: #fff1f0;
+  color: #b42318;
+  font-size: 14px;
 }
 
 .success {
   margin: 0;
-  color: #15803d;
+  padding: 10px 12px;
+  border: 1px solid #c5ddce;
+  border-radius: 8px;
+  background: #edf7f0;
+  color: #287a50;
+  font-size: 14px;
 }
+
+/* =========================================
+   Search
+========================================= */
 
 .search {
   margin-bottom: 24px;
 }
 
-.searchInput {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font: inherit;
-}
+/* =========================================
+   Subscription list and cards
+========================================= */
 
 .list {
   display: grid;
@@ -102,86 +220,193 @@
 }
 
 .card {
-  padding: 20px;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid #d8d0e2;
+  border-radius: 14px;
   background: #ffffff;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
-.cardTitle {
-  margin: 0 0 8px;
-  font-size: 20px;
+.card:hover {
+  border-color: #b8abc9;
+  box-shadow: 0 4px 14px rgb(38 52 75 / 6%);
 }
 
-.cardText {
-  margin: 6px 0;
-  color: #475569;
-}
 .cardHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 16px;
 }
+
+.cardTitle {
+  margin: 0 0 8px;
+  color: #26344b;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.cardText {
+  margin: 6px 0;
+  color: #77718a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   Links
+========================================= */
 
 .link {
   display: inline-block;
   margin-top: 12px;
-  color: #4f46e5;
+  color: #55466f;
   font-weight: 600;
   text-decoration: none;
 }
 
 .link:hover {
+  color: #8c7ca8;
   text-decoration: underline;
 }
+
+.link:focus-visible {
+  outline: 2px solid #8c7ca8;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* =========================================
+   Card actions
+========================================= */
 
 .actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.5rem;
+  gap: 8px;
   flex-shrink: 0;
 }
 
 .actions a,
-.actions button {
+.actions button,
+.iconButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: inherit;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #d8d0e2;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #55466f;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 .actions a:hover,
-.actions button:hover {
-  background: #f1f5f9;
+.actions button:hover,
+.iconButton:hover {
+  border-color: #b8abc9;
+  background: #e8e2ef;
+}
+
+.actions a:focus-visible,
+.actions button:focus-visible,
+.iconButton:focus-visible {
+  outline: 2px solid #8c7ca8;
+  outline-offset: 2px;
 }
 
 .mt-0 {
   margin-top: 0;
 }
 
-.iconButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
+/* =========================================
+   Subscription summary
+========================================= */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
 }
 
-.iconButton {
-  background: #f1f5f9;
+.summaryCard {
+  padding: 22px 24px;
+  background: #ffffff;
+  border: 1px solid #d8d0e2;
+  border-radius: 14px;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.summaryCard:hover {
+  border-color: #b8abc9;
+  box-shadow: 0 4px 14px rgb(38 52 75 / 6%);
+}
+
+.summaryLabel {
+  margin: 0 0 12px;
+  color: #77718a;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.value {
+  margin: 0;
+  color: #26344b;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Responsive styles
+========================================= */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 28px 16px 40px;
+  }
+
+  .title {
+    margin-bottom: 22px;
+    font-size: 28px;
+  }
+
+  .addSubscription {
+    padding: 18px;
+  }
+
+  .formContent {
+    padding-top: 18px;
+    margin-top: 16px;
+  }
+
+  .form {
+    gap: 16px;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .cardHeader {
+    align-items: flex-start;
+  }
 }

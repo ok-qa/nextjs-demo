@@ -29,7 +29,7 @@ export default function SubscriptionCard({
         </div>
       </div>
 
-      <p className={styles.cardText}>
+      <p className={styles.cardPrice}>
         ${subscription.price} / {subscription.billingCycle}
       </p>
 

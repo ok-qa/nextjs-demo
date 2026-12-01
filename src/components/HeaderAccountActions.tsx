@@ -10,7 +10,7 @@ import styles from "./Header.module.css";
 export default function HeaderAccountActions() {
   const pathname = usePathname();
 
-  if (pathname === "/profile") {
+  if (pathname.startsWith("/profile")) {
     return null;
   }
 

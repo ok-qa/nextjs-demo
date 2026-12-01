@@ -1,8 +1,6 @@
 import { Suspense } from "react";
 
-import { LogoutButton } from "@/components/auth/LogoutButton";
-
-import { SubscriptionForm } from "./components/SubscriptionForm";
+import AddSubscriptionSection from "./components/AddSubscriptionSection";
 import SubscriptionList from "./components/SubscriptionList";
 import SubscriptionListFallback from "./components/SubscriptionListFallback";
 import SubscriptionSearch from "./components/SubscriptionSearch";
@@ -24,7 +22,7 @@ export default function SubscriptionsPage({
     <main className={styles.page}>
       <h1 className={styles.title}>Subscriptions</h1>
 
-      <SubscriptionForm />
+      <AddSubscriptionSection />
 
       <SubscriptionSearch />
 

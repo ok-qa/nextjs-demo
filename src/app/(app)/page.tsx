@@ -1,9 +1,5 @@
-export default function HomePage() {
-  return (
-    <main>
-      <h1>Subscription Dashboard</h1>
+import { redirect } from "next/navigation";
 
-      <p>Welcome to the demo application.</p>
-    </main>
-  );
+export default function HomePage() {
+  redirect("/subscriptions");
 }

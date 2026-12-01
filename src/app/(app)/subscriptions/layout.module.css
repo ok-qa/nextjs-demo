@@ -1,22 +1,71 @@
 .wrapper {
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 .nav {
   display: flex;
-  gap: 24px;
-  padding: 16px 0;
-  border-bottom: 1px solid #e2e8f0;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #d8d0e2;
 }
 
 .link {
-  color: #64748b;
+  position: relative;
+  padding: 8px 0;
+  color: #77718a;
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
-  font-weight: 500;
+  white-space: nowrap;
+  transition: color 150ms ease;
 }
 
 .link:hover {
-  color: #4f46e5;
+  color: #55466f;
+}
+
+.link:focus-visible {
+  outline: 2px solid #8c7ca8;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.active {
+  color: #26344b;
+}
+
+.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -13px;
+  left: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #8c7ca8;
+  content: "";
+}
+
+.separator {
+  color: #d8d0e2;
+  font-size: 16px;
+  user-select: none;
+}
+
+.navFallback {
+  min-height: 47px;
+  border-bottom: 1px solid #d8d0e2;
+}
+
+@media (max-width: 600px) {
+  .wrapper {
+    padding: 0 16px;
+  }
+
+  .nav {
+    gap: 12px;
+    overflow-x: auto;
+  }
 }
