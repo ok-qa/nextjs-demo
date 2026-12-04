@@ -93,6 +93,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       nextBillingDate: new Date(
         result.data.nextBillingDate ?? existing.nextBillingDate,
       ),
+      category: result.data.category ?? existing.category,
     };
 
     const updated = await updateSubscriptionRecord(id, userId, updatedData);
