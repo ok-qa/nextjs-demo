@@ -410,3 +410,16 @@
     align-items: flex-start;
   }
 }
+
+.categoryChip {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background-color: #e8e2ef;
+  color: #55466f;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}

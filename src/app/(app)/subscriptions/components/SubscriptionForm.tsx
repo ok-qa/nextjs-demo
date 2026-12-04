@@ -2,6 +2,8 @@
 
 import { useActionState, useEffect } from "react";
 
+import { SUBSCRIPTION_CATEGORIES } from "@/constants/subscription-categories";
+
 import { createSubscription } from "../actions";
 import styles from "../subscriptions.module.css";
 
@@ -72,6 +74,30 @@ export function SubscriptionForm({ onSuccess }: SubscriptionFormProps) {
           <option value="monthly">Monthly</option>
           <option value="yearly">Yearly</option>
           <option value="trial">Trial</option>
+        </select>
+      </div>
+
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="category">
+          Category
+        </label>
+
+        <select
+          className={styles.select}
+          id="category"
+          name="category"
+          defaultValue=""
+          required
+        >
+          <option value="" disabled>
+            Select a category
+          </option>
+
+          {SUBSCRIPTION_CATEGORIES.map((category) => (
+            <option key={category.value} value={category.value}>
+              {category.label}
+            </option>
+          ))}
         </select>
       </div>
 

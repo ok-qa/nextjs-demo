@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { SUBSCRIPTION_CATEGORIES } from "@/constants/subscription-categories";
 import type { Subscription } from "@/types/subscription";
 
 import styles from "../subscriptions.module.css";
@@ -12,6 +13,10 @@ type SubscriptionCardProps = {
 export default function SubscriptionCard({
   subscription,
 }: SubscriptionCardProps) {
+  const category = SUBSCRIPTION_CATEGORIES.find(
+    (item) => item.value === subscription.category,
+  );
+
   return (
     <article className={styles.card}>
       <div className={styles.cardHeader}>
@@ -32,6 +37,8 @@ export default function SubscriptionCard({
       <p className={styles.cardPrice}>
         ${subscription.price} / {subscription.billingCycle}
       </p>
+
+      <span className={styles.categoryChip}>{category?.label ?? "Other"}</span>
 
       <p className={styles.cardText}>
         Next billing: {subscription.nextBillingDate}

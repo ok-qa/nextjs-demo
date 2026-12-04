@@ -27,12 +27,14 @@ export async function createSubscription(
   const price = formData.get("price");
   const billingCycle = formData.get("billingCycle");
   const nextBillingDate = formData.get("nextBillingDate");
+  const category = formData.get("category");
 
   if (
     typeof name !== "string" ||
     typeof price !== "string" ||
     typeof billingCycle !== "string" ||
-    typeof nextBillingDate !== "string"
+    typeof nextBillingDate !== "string" ||
+    typeof category !== "string"
   ) {
     return {
       error: "Invalid form data.",
@@ -45,6 +47,7 @@ export async function createSubscription(
     price: Number(price),
     billingCycle,
     nextBillingDate: new Date(nextBillingDate),
+    category,
   });
 
   if (!result.success) {
@@ -85,12 +88,14 @@ export async function updateSubscription(
   const price = formData.get("price");
   const billingCycle = formData.get("billingCycle");
   const nextBillingDate = formData.get("nextBillingDate");
+  const category = formData.get("category");
 
   if (
     typeof name !== "string" ||
     typeof price !== "string" ||
     typeof billingCycle !== "string" ||
-    typeof nextBillingDate !== "string"
+    typeof nextBillingDate !== "string" ||
+    typeof category !== "string"
   ) {
     return {
       error: "Invalid form data.",
@@ -103,6 +108,7 @@ export async function updateSubscription(
     price: Number(price),
     billingCycle,
     nextBillingDate: new Date(nextBillingDate),
+    category,
   });
 
   if (!result.success) {

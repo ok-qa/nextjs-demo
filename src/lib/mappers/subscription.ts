@@ -1,3 +1,4 @@
+import { isSubscriptionCategory } from "@/constants/subscription-categories";
 import type { Subscription } from "@/types/subscription";
 
 type SubscriptionDatabaseRecord = {
@@ -6,6 +7,7 @@ type SubscriptionDatabaseRecord = {
   price: number;
   billingCycle: string;
   nextBillingDate: Date;
+  category: string;
 };
 
 export function mapSubscription(
@@ -17,5 +19,8 @@ export function mapSubscription(
     price: subscription.price,
     billingCycle: subscription.billingCycle as "monthly" | "yearly" | "trial",
     nextBillingDate: subscription.nextBillingDate.toISOString().split("T")[0],
+    category: isSubscriptionCategory(subscription.category)
+      ? subscription.category
+      : "other",
   };
 }

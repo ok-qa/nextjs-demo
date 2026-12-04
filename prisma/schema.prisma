@@ -81,6 +81,7 @@ model Subscription {
   price           Float
   billingCycle    BillingCycle
   nextBillingDate DateTime
+  category        String       @default("other")
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
 

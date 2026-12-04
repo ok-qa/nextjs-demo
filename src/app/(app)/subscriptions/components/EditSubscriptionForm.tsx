@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 
+import { SUBSCRIPTION_CATEGORIES } from "@/constants/subscription-categories";
 import type { Subscription } from "@/types/subscription";
 
 import { updateSubscription } from "../actions";
@@ -75,6 +76,26 @@ export default function EditSubscriptionForm({
           <option value="monthly">Monthly</option>
           <option value="yearly">Yearly</option>
           <option value="trial">Trial</option>
+        </select>
+      </div>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="category">
+          Category
+        </label>
+
+        <select
+          key={subscription.category}
+          className={styles.select}
+          id="category"
+          name="category"
+          defaultValue={subscription.category}
+          required
+        >
+          {SUBSCRIPTION_CATEGORIES.map((category) => (
+            <option key={category.value} value={category.value}>
+              {category.label}
+            </option>
+          ))}
         </select>
       </div>
 

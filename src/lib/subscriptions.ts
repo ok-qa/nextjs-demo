@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 
+import type { SubscriptionCategory } from "@/constants/subscription-categories";
 import { Prisma } from "@/generated/prisma/client";
 import { BillingCycle } from "@/generated/prisma/enums";
 
@@ -17,6 +18,7 @@ type SubscriptionData = {
   price: number;
   billingCycle: BillingCycle;
   nextBillingDate: Date;
+  category: SubscriptionCategory;
 };
 
 export async function getSubscriptions({
