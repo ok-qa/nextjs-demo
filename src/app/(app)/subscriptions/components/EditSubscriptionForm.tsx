@@ -1,13 +1,14 @@
 "use client";
 
-import { useActionState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
 
 import { SUBSCRIPTION_CATEGORIES } from "@/constants/subscription-categories";
 import type { Subscription } from "@/types/subscription";
+import type { BillingCycle } from "@/types/subscription";
 
 import { updateSubscription } from "../actions";
 import styles from "../subscriptions.module.css";
-
 type EditSubscriptionFormProps = {
   subscription: Subscription;
 };
@@ -15,11 +16,14 @@ type EditSubscriptionFormProps = {
 export default function EditSubscriptionForm({
   subscription,
 }: EditSubscriptionFormProps) {
+  const router = useRouter();
+
   const updateSubscriptionWithId = updateSubscription.bind(
     null,
     subscription.id,
   );
 
+  const [billingCycle, setBillingCycle] = useState(subscription.billingCycle);
   const [state, formAction, isPending] = useActionState(
     updateSubscriptionWithId,
     {
@@ -27,6 +31,12 @@ export default function EditSubscriptionForm({
       success: false,
     },
   );
+
+  useEffect(() => {
+    if (state.success) {
+      router.refresh();
+    }
+  }, [state.success, router]);
 
   return (
     <form className={styles.form} action={formAction}>
@@ -67,17 +77,58 @@ export default function EditSubscriptionForm({
           Billing cycle
         </label>
         <select
-          key={subscription.billingCycle}
           className={styles.select}
           id="billingCycle"
           name="billingCycle"
-          defaultValue={subscription.billingCycle}
+          value={billingCycle}
+          onChange={(event) =>
+            setBillingCycle(event.target.value as BillingCycle)
+          }
         >
           <option value="monthly">Monthly</option>
           <option value="yearly">Yearly</option>
           <option value="trial">Trial</option>
         </select>
       </div>
+
+      {billingCycle === "trial" && (
+        <>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="postTrialPrice">
+              Expected price after trial ends ($)
+            </label>
+
+            <input
+              className={styles.input}
+              id="postTrialPrice"
+              name="postTrialPrice"
+              type="number"
+              min="0"
+              step="0.01"
+              required
+              defaultValue={subscription.postTrialPrice ?? ""}
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="postTrialBillingCycle">
+              Billing frequency after trial
+            </label>
+
+            <select
+              className={styles.select}
+              id="postTrialBillingCycle"
+              name="postTrialBillingCycle"
+              defaultValue={subscription.postTrialBillingCycle ?? "monthly"}
+              required
+            >
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+        </>
+      )}
+
       <div className={styles.field}>
         <label className={styles.label} htmlFor="category">
           Category

@@ -17,6 +17,8 @@ export default function SubscriptionCard({
     (item) => item.value === subscription.category,
   );
 
+  const isTrial = subscription.billingCycle === "trial";
+
   return (
     <article className={styles.card}>
       <div className={styles.cardHeader}>
@@ -33,16 +35,30 @@ export default function SubscriptionCard({
           <DeleteSubscriptionButton id={subscription.id} />
         </div>
       </div>
-
-      <p className={styles.cardPrice}>
-        ${subscription.price} / {subscription.billingCycle}
-      </p>
-
       <span className={styles.categoryChip}>{category?.label ?? "Other"}</span>
 
-      <p className={styles.cardText}>
-        Next billing: {subscription.nextBillingDate}
+      <p className={styles.cardPrice}>
+        <strong>
+          ${subscription.price} / {subscription.billingCycle}
+        </strong>
       </p>
+
+      <p className={styles.cardText}>
+        {isTrial ? "Trial ends" : "Next billing"}:{" "}
+        {subscription.nextBillingDate}
+      </p>
+
+      {isTrial && (
+        <div className={styles.trialDetails}>
+          <div className={styles.trialPrice}>
+            <span className={styles.cardText}>After trial </span>
+            <strong>
+              ${subscription.postTrialPrice ?? 0} /{" "}
+              {subscription.postTrialBillingCycle ?? "monthly"}
+            </strong>
+          </div>
+        </div>
+      )}
     </article>
   );
 }

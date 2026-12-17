@@ -29,6 +29,9 @@ export async function createSubscription(
   const nextBillingDate = formData.get("nextBillingDate");
   const category = formData.get("category");
 
+  const postTrialPrice = formData.get("postTrialPrice");
+  const postTrialBillingCycle = formData.get("postTrialBillingCycle");
+
   if (
     typeof name !== "string" ||
     typeof price !== "string" ||
@@ -42,12 +45,26 @@ export async function createSubscription(
     };
   }
 
+  const isTrial = billingCycle === "trial";
+
   const result = createSubscriptionSchema.safeParse({
     name,
     price: Number(price),
     billingCycle,
     nextBillingDate: new Date(nextBillingDate),
     category,
+
+    postTrialPrice:
+      isTrial &&
+      typeof postTrialPrice === "string" &&
+      postTrialPrice.trim() !== ""
+        ? Number(postTrialPrice)
+        : undefined,
+
+    postTrialBillingCycle:
+      isTrial && typeof postTrialBillingCycle === "string"
+        ? postTrialBillingCycle
+        : undefined,
   });
 
   if (!result.success) {
@@ -58,7 +75,14 @@ export async function createSubscription(
   }
 
   try {
-    await createSubscriptionRecord(result.data, user.id);
+    await createSubscriptionRecord(
+      {
+        ...result.data,
+        postTrialPrice: result.data.postTrialPrice ?? null,
+        postTrialBillingCycle: result.data.postTrialBillingCycle ?? null,
+      },
+      user.id,
+    );
 
     updateTag("subscriptions");
     revalidatePath("/subscriptions");
@@ -89,6 +113,8 @@ export async function updateSubscription(
   const billingCycle = formData.get("billingCycle");
   const nextBillingDate = formData.get("nextBillingDate");
   const category = formData.get("category");
+  const postTrialPrice = formData.get("postTrialPrice");
+  const postTrialBillingCycle = formData.get("postTrialBillingCycle");
 
   if (
     typeof name !== "string" ||
@@ -103,12 +129,26 @@ export async function updateSubscription(
     };
   }
 
+  const isTrial = billingCycle === "trial";
+
   const result = createSubscriptionSchema.safeParse({
     name,
     price: Number(price),
     billingCycle,
     nextBillingDate: new Date(nextBillingDate),
     category,
+
+    postTrialPrice:
+      isTrial &&
+      typeof postTrialPrice === "string" &&
+      postTrialPrice.trim() !== ""
+        ? Number(postTrialPrice)
+        : undefined,
+
+    postTrialBillingCycle:
+      isTrial && typeof postTrialBillingCycle === "string"
+        ? postTrialBillingCycle
+        : undefined,
   });
 
   if (!result.success) {
@@ -119,7 +159,11 @@ export async function updateSubscription(
   }
 
   try {
-    await updateSubscriptionRecord(id, user.id, result.data);
+    await updateSubscriptionRecord(id, user.id, {
+      ...result.data,
+      postTrialPrice: result.data.postTrialPrice ?? null,
+      postTrialBillingCycle: result.data.postTrialBillingCycle ?? null,
+    });
   } catch (error) {
     console.error("Failed to update subscription:", error);
     return {

@@ -255,6 +255,33 @@
   line-height: 1.5;
 }
 
+.cardInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cardDetails {
+  display: grid;
+  gap: 6px;
+}
+
+.trialDetails {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #d8d0e2;
+}
+
+.trialPrice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
 /* =========================================
    Links
 ========================================= */

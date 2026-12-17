@@ -8,7 +8,19 @@ type SubscriptionDatabaseRecord = {
   billingCycle: string;
   nextBillingDate: Date;
   category: string;
+  postTrialPrice: number | null;
+  postTrialBillingCycle: string | null;
 };
+
+function mapPostTrialBillingCycle(
+  value: string | null,
+): "monthly" | "yearly" | null {
+  if (value === "monthly" || value === "yearly") {
+    return value;
+  }
+
+  return null;
+}
 
 export function mapSubscription(
   subscription: SubscriptionDatabaseRecord,
@@ -22,5 +34,9 @@ export function mapSubscription(
     category: isSubscriptionCategory(subscription.category)
       ? subscription.category
       : "other",
+    postTrialPrice: subscription.postTrialPrice,
+    postTrialBillingCycle: mapPostTrialBillingCycle(
+      subscription.postTrialBillingCycle,
+    ),
   };
 }
