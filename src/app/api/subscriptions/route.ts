@@ -78,7 +78,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const subscription = await createSubscriptionRecord(result.data, userId);
+    const subscription = await createSubscriptionRecord(
+      {
+        ...result.data,
+        postTrialPrice: result.data.postTrialPrice ?? null,
+        postTrialBillingCycle: result.data.postTrialBillingCycle ?? null,
+      },
+      userId,
+    );
 
     revalidateTag("subscriptions", "max");
 

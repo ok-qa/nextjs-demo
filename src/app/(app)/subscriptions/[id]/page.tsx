@@ -27,7 +27,10 @@ export default async function SubscriptionPage({
     <main className={styles.page}>
       <h1 className={styles.title}>{subscription.name}</h1>
 
-      <EditSubscriptionForm subscription={subscription} />
+      <EditSubscriptionForm
+        key={`${subscription.id}-${subscription.billingCycle}`}
+        subscription={subscription}
+      />
     </main>
   );
 }

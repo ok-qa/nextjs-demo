@@ -87,13 +87,9 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     }
 
     const updatedData = {
-      name: result.data.name ?? existing.name,
-      price: result.data.price ?? existing.price,
-      billingCycle: result.data.billingCycle ?? existing.billingCycle,
-      nextBillingDate: new Date(
-        result.data.nextBillingDate ?? existing.nextBillingDate,
-      ),
-      category: result.data.category ?? existing.category,
+      ...result.data,
+      postTrialPrice: result.data.postTrialPrice ?? null,
+      postTrialBillingCycle: result.data.postTrialBillingCycle ?? null,
     };
 
     const updated = await updateSubscriptionRecord(id, userId, updatedData);

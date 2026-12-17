@@ -13,12 +13,17 @@ type SubscriptionFilters = {
   status?: SubscriptionStatus;
   search?: string;
 };
+
+export type PostTrialBillingCycle = "monthly" | "yearly";
+
 type SubscriptionData = {
   name: string;
   price: number;
   billingCycle: BillingCycle;
   nextBillingDate: Date;
   category: SubscriptionCategory;
+  postTrialPrice: number | null;
+  postTrialBillingCycle: PostTrialBillingCycle | null;
 };
 
 export async function getSubscriptions({

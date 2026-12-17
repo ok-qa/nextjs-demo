@@ -79,14 +79,17 @@ model Subscription {
   id              String       @id @default(cuid())
   name            String
   price           Float
+  postTrialPrice        Float?
+  postTrialBillingCycle BillingCycle?
   billingCycle    BillingCycle
   nextBillingDate DateTime
   category        String       @default("other")
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
 
   userId          String?
   user            User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
 
   @@index([userId])
 }
